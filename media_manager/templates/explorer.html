@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-header">
+    <div>
+        <h2>Repository Explorer</h2>
+        <p>Select a repository to scan its media assets and quotes files.</p>
+    </div>
+    <div class="filters-row">
+        <input id="repo-query" class="search-input" placeholder="Enter repository full name e.g. username/repo">
+        <input id="repo-branch" class="search-input" placeholder="Branch (optional)">
+        <button id="scan-repo" class="primary-button">Scan Repository</button>
+    </div>
+</section>
+<section class="tabs">
+    <button class="tab-button active" data-tab="images">Images</button>
+    <button class="tab-button" data-tab="audio">Audio</button>
+    <button class="tab-button" data-tab="quotes">Quotes</button>
+    <button class="tab-button" data-tab="files">All Files</button>
+</section>
+<section id="quote-controls" class="filters-row hidden">
+    <select id="quote-file-select" class="select-input"></select>
+    <button id="refresh-quotes" class="secondary-button">Reload Quotes</button>
+</section>
+<section id="scan-status" class="section-status">Enter a repository and click Scan.</section>
+<section id="media-content" class="media-grid"></section>
+{% endblock %}

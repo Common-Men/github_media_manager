@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-header">
+    <div>
+        <h2>Repository Dashboard</h2>
+        <p>Browse your repositories and open the media explorer for any repo.</p>
+    </div>
+    <div class="filters-row">
+        <input id="repo-search" class="search-input" placeholder="Search repositories...">
+        <select id="repo-visibility" class="select-input">
+            <option value="all">All Repositories</option>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+        </select>
+        <select id="repo-sort" class="select-input">
+            <option value="updated">Last Updated</option>
+            <option value="created">Created</option>
+            <option value="name">Name</option>
+        </select>
+    </div>
+</section>
+<section id="repo-grid" class="card-grid"></section>
+<div id="repo-empty" class="empty-state hidden">
+    <h3>No repositories found</h3>
+    <p>Update your search filters or authorize new repositories in GitHub.</p>
+</div>
+{% endblock %}
